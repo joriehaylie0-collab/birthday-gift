@@ -68,6 +68,56 @@
       z-index: 0;
     }
 
+    /* شاشة الانتقال الافتتاحية اللحظية بعد كلمة المرور */
+    .unlock-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(58, 24, 104, 0.96) 0%, rgba(17, 9, 29, 0.98) 78%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .unlock-splash.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .splash-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid rgba(229, 204, 248, 0.35);
+      border-top-color: #e5ccf8;
+      box-shadow: 0 0 32px rgba(181, 126, 220, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--purple-light);
+      margin-bottom: 18px;
+      animation: sealSpinGlow 1.15s ease-in-out forwards;
+    }
+
+    .splash-text {
+      font-family: 'Amiri', serif;
+      font-size: 23px;
+      color: var(--purple-light);
+      letter-spacing: 0.3px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: splashTextIn 0.75s ease 0.12s forwards;
+    }
+
     .card {
       position: relative;
       z-index: 1;
@@ -85,7 +135,7 @@
     }
 
     .card.unlock-pulse {
-      animation: cardPulse 1.35s ease;
+      animation: cardPulse 1.45s ease;
     }
 
     .ornament {
@@ -169,7 +219,14 @@
 
     .message-screen {
       display: none;
-      animation: fadeUp 0.9s ease forwards;
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .message-screen.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .music-control {
@@ -291,8 +348,14 @@
       animation: shake 0.4s ease;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
+    @keyframes sealSpinGlow {
+      0% { transform: scale(0.82) rotate(0deg); box-shadow: 0 0 12px rgba(181, 126, 220, 0.25); }
+      55% { transform: scale(1.06) rotate(220deg); box-shadow: 0 0 42px rgba(229, 204, 248, 0.75); }
+      100% { transform: scale(1) rotate(360deg); box-shadow: 0 0 28px rgba(181, 126, 220, 0.5); }
+    }
+
+    @keyframes splashTextIn {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -301,7 +364,7 @@
         box-shadow: 0 0 0 rgba(195, 155, 211, 0), 0 24px 60px rgba(0, 0, 0, 0.65);
       }
       45% {
-        box-shadow: 0 0 38px rgba(195, 155, 211, 0.48), 0 24px 60px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 0 42px rgba(195, 155, 211, 0.55), 0 24px 60px rgba(0, 0, 0, 0.65);
       }
       100% {
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(181, 126, 220, 0.08);
@@ -323,6 +386,11 @@
 
   <canvas id="particles"></canvas>
 
+  <div class="unlock-splash" id="unlockSplash">
+    <div class="splash-ring">✦</div>
+    <div class="splash-text">تُفتح الآن رسالتكِ الخاصة...</div>
+  </div>
+
   <audio id="bgMusic" loop preload="auto">
     <source src="song.mp3" type="audio/mpeg">
   </audio>
@@ -332,7 +400,7 @@
     <h1>رسالة مخصّصة لكِ وحدكِ</h1>
     <p class="subtitle">
       أدخلي الكلمة السرية لفتح هديتكِ المعنوية...<br>
-      <span style="color: var(--purple-light); font-size: 13.5px;">(</span>
+      <span style="color: var(--purple-light); font-size: 13.5px;">(تلميح: كلمة لطيفة نقولها دائماً)</span>
     </p>
     <div class="input-group">
       <input type="text" id="secretInput" placeholder="اكتبي الكلمة السرية هنا..." autocomplete="off" />
@@ -347,8 +415,8 @@
       <span id="musicText">إيقاف الموسيقى</span>
     </button>
 
-    <div class="ornament">✦ وردة ✦</div>
-    <h1> إلى أجمل ما في أيامي  </h1>
+    <div class="ornament">✦ ❦ ✦</div>
+    <h1>إلى أجمل ما في أيامي</h1>
     <div class="divider"></div>
 
     <div class="message-body">
@@ -420,6 +488,7 @@
     const musicIcon = document.getElementById('musicIcon');
     const musicText = document.getElementById('musicText');
     const progressBar = document.getElementById('readingProgressBar');
+    const unlockSplash = document.getElementById('unlockSplash');
 
     input.addEventListener('keypress', function(e) {
       if (e.key === 'Enter') unlockMessage();
@@ -440,7 +509,7 @@
         items.forEach((el, idx) => {
           const rect = el.getBoundingClientRect();
           if (rect.top < window.innerHeight * 0.95) {
-            setTimeout(() => el.classList.add('is-visible'), idx * 80);
+            setTimeout(() => el.classList.add('is-visible'), idx * 85);
           } else {
             observer.observe(el);
           }
@@ -465,20 +534,29 @@
 
     function unlockMessage() {
       const value = input.value.trim();
-      if (value === '1210يابة' || value === '1210يابة') {
-        lockScreen.style.display = 'none';
-        messageScreen.style.display = 'block';
-        messageScreen.classList.remove('unlock-pulse');
-        void messageScreen.offsetWidth;
-        messageScreen.classList.add('unlock-pulse');
+      if (value === 'يابة' || value === 'يابه') {
         boostParticles();
-        initScrollReveals();
-        setTimeout(updateProgressBar, 120);
 
         bgMusic.play().catch(() => {
           musicIcon.textContent = '🔇';
           musicText.textContent = 'تشغيل الموسيقى';
         });
+
+        unlockSplash.classList.add('active');
+
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+          messageScreen.style.display = 'block';
+          void messageScreen.offsetWidth;
+          messageScreen.classList.add('revealed');
+          messageScreen.classList.remove('unlock-pulse');
+          void messageScreen.offsetWidth;
+          messageScreen.classList.add('unlock-pulse');
+
+          unlockSplash.classList.remove('active');
+          initScrollReveals();
+          setTimeout(updateProgressBar, 120);
+        }, 1050);
       } else {
         errorMsg.classList.add('show');
         lockScreen.classList.remove('shake');

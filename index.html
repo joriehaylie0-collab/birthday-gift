@@ -49,13 +49,13 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: var(--bg-card);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--purple-border);
       border-radius: 24px;
-      padding: 34px 24px;
+      padding: 36px 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(181, 126, 220, 0.08);
       text-align: center;
       transition: all 0.6s ease;
@@ -71,7 +71,7 @@
 
     h1 {
       font-family: 'Amiri', serif;
-      font-size: 27px;
+      font-size: 28px;
       color: var(--purple-light);
       margin-bottom: 10px;
       font-weight: 700;
@@ -166,26 +166,31 @@
     }
 
     .divider {
-      width: 80px;
+      width: 90px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--purple-primary), transparent);
-      margin: 16px auto;
+      margin: 18px auto;
     }
 
     .message-body {
       font-family: 'Amiri', serif;
-      font-size: 20px;
-      line-height: 1.95;
+      font-size: 20.5px;
+      line-height: 2.05;
       color: var(--text-main);
       text-align: center;
-      margin: 16px 0 22px;
+      margin: 18px 0 24px;
+    }
+
+    .message-highlight {
+      color: var(--purple-light);
+      font-weight: 700;
     }
 
     .gallery {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
-      margin: 22px 0;
+      margin: 24px 0;
     }
 
     .photo-frame {
@@ -196,17 +201,18 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
 
-    .photo-frame img {
+    .photo-frame img,
+    .photo-frame video {
       width: 100%;
       height: auto;
-      max-height: 320px;
+      max-height: 340px;
       object-fit: cover;
       border-radius: 12px;
       display: block;
     }
 
     .photo-caption {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--purple-light);
       margin-top: 10px;
       font-family: 'Amiri', serif;
@@ -215,9 +221,9 @@
     .signature {
       font-family: 'Amiri', serif;
       font-style: italic;
-      font-size: 19px;
+      font-size: 19.5px;
       color: var(--purple-light);
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .shake {
@@ -268,11 +274,27 @@
     <h1>إلى أجمل ما في أيامي</h1>
     <div class="divider"></div>
 
-    <p class="message-body">
-      كل عام وأنتِ بخير يا أغلى الناس على قلبي...<br><br>
-      لم أرد أن تكون هديتي مجرد شيء عابر يُقدّم في يوم وينتهي، بل أردت أن أترك لكِ كلماتٍ تبقى معكِ كلما اشتقتِ إليّ، وتذكّركِ دائماً بمكانتكِ التي لا يشارككِ فيها أحد.<br><br>
-      وجودكِ في حياتي يغيّر تفاصيلها للأجمل، ويجعل أبسط اللحظات ذكرى دافئة لا تُنسى. أتمنى لكِ عاماً يشبه نقاء روحكِ وجمال ابتسامتكِ، وأن تبقى أيامكِ مليئة بالفرح الذي تستحقينه.
-    </p>
+    <div class="message-body">
+      <p>
+        <span class="message-highlight">كل عام وأنتِ بخير يا أغلى الناس على قلبي...</span>
+      </p>
+      <br>
+      <p>
+        لم أرد أن تكون هديتي مجرد شيء عابر يُقدّم في يوم وينتهي، بل أردت أن أترك لكِ كلماتٍ تبقى معكِ كلما اشتقتِ إليّ، وتذكّركِ دائماً بمكانتكِ التي لا يشارككِ فيها أحد.
+      </p>
+      <br>
+      <p>
+        وجودكِ في حياتي يغيّر تفاصيلها للأجمل، ويجعل أبسط اللحظات ذكرى دافئة لا تُنسى. أحب تلك اللحظات العفوية بيننا، والضحكة التي تخرج من القلب بلا سبب، وأتمنى أن يكون عامكِ الجديد مليئاً بأوقات جميلة تجمعنا وتزيدنا قرباً وانسجاماً.
+      </p>
+      <br>
+      <p>
+        مهما كبرت الأيام وتغيّرت التفاصيل، تبقين أنتِ المكان الأهدأ والأقرب لقلبي، وسأكون دائماً بجانبكِ وسنداً لكِ في كل خطوة.
+      </p>
+      <br>
+      <p>
+        يا رب تكون سنة خير وراحة بال عليكِ، يشبه نقاؤها روحكِ وجمال ابتسامتكِ، وتتحقق فيها كل الأشياء الحلوة التي تتمناها نفسكِ وتفرح قلبكِ.
+      </p>
+    </div>
 
     <div class="gallery">
       <div class="photo-frame">
@@ -283,6 +305,13 @@
       <div class="photo-frame">
         <img src="photo2.jpg" alt="ذكرى جميلة" onerror="this.parentElement.style.display='none'">
         <div class="photo-caption">كل عام وأنتِ بخير يا أغلى الناس 💜</div>
+      </div>
+
+      <div class="photo-frame" id="videoFrame">
+        <video id="memoryVideo" controls playsinline preload="metadata" onerror="document.getElementById('videoFrame').style.display='none'">
+          <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="photo-caption">لحظة حلوة ما تتنسى 💜</div>
       </div>
     </div>
 
@@ -296,6 +325,7 @@
     const messageScreen = document.getElementById('messageScreen');
     const errorMsg = document.getElementById('errorMsg');
     const bgMusic = document.getElementById('bgMusic');
+    const memoryVideo = document.getElementById('memoryVideo');
     const musicIcon = document.getElementById('musicIcon');
     const musicText = document.getElementById('musicText');
 
@@ -332,6 +362,17 @@
         musicIcon.textContent = '🔇';
         musicText.textContent = 'تشغيل الموسيقى';
       }
+    }
+
+    // إيقاف موسيقى الخلفية تلقائياً عندما تبدأ بتشغيل الفيديو حتى لا يتداخل الصوتان
+    if (memoryVideo) {
+      memoryVideo.addEventListener('play', function() {
+        if (!bgMusic.paused) {
+          bgMusic.pause();
+          musicIcon.textContent = '🔇';
+          musicText.textContent = 'تشغيل الموسيقى';
+        }
+      });
     }
 
     const canvas = document.getElementById('particles');

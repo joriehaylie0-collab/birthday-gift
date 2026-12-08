@@ -483,7 +483,7 @@
     <h1>رسالة مخصّصة لكِ وحدكِ</h1>
     <p class="subtitle">
       أدخلي الكلمة السرية لفتح هديتكِ المعنوية...<br>
-      <span style="color: var(--purple-light); font-size: 13.5px;">(تلميح: كلمة لطيفة نقولها دائماً)</span>
+      <span style="color: var(--purple-light); font-size: 13.5px;"></span>
     </p>
     <div class="input-group">
       <input type="text" id="secretInput" placeholder="اكتبي الكلمة السرية هنا..." autocomplete="off" />
@@ -498,7 +498,7 @@
       <span id="musicText">إيقاف الموسيقى</span>
     </button>
 
-    <div class="ornament">✦ ❦ ✦</div>
+    <div class="ornament">✦ وردة ✦</div>
     <h1>إلى أجمل ما في أيامي</h1>
     <div class="divider"></div>
 
@@ -548,7 +548,7 @@
       </div>
 
       <div class="photo-frame reveal-item" id="videoFrame">
-        <video id="memoryVideo" controls playsinline preload="metadata" onerror="document.getElementById('videoFrame').style.display='none'">
+        <video id="memoryVideo" controls playsinline preload="auto" onerror="document.getElementById('videoFrame').style.display='none'">
           <source src="video.mp4" type="video/mp4">
         </video>
         <div class="photo-caption">لحظة حلوة ما تتنسى 💜</div>
@@ -622,6 +622,18 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function startMemoryVideoWithSound() {
+      if (!memoryVideo) return;
+      memoryVideo.muted = false;
+      memoryVideo.play().catch(() => {
+        // إذا منعت بعض متصفحات الموبايل التشغيل التلقائي بصوت، نجربه مكتوماً ثم نلغي الكتم عند إمكانية التشغيل
+        memoryVideo.muted = true;
+        memoryVideo.play().then(() => {
+          memoryVideo.muted = false;
+        }).catch(() => {});
+      });
+    }
+
     function clearTransitionTimers() {
       transitionTimers.forEach(t => clearTimeout(t));
       transitionTimers = [];
@@ -643,14 +655,19 @@
 
       initScrollReveals();
       setTimeout(updateProgressBar, 120);
+      startMemoryVideoWithSound();
     }
 
     function unlockMessage() {
       const value = input.value.trim();
-      if (value === 'يابة' || value === 'يابه') {
+      if (value === '1210يابة' || value === '1210يابة') {
         transitionDone = false;
         clearTransitionTimers();
         boostParticles();
+
+        if (memoryVideo) {
+          memoryVideo.load();
+        }
 
         bgMusic.play().catch(() => {
           musicIcon.textContent = '🔇';

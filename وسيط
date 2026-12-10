@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل التاجر — شركة الوسيط للنقل العام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #07132b;
+      --navy-mid: #0d224c;
+      --royal-blue: #15438a;
+      --royal-bright: #2563eb;
+      --gold: #e6b84c;
+      --gold-light: #ffe08a;
+      --gold-border: rgba(230, 184, 76, 0.36);
+      --card-bg: rgba(13, 30, 66, 0.88);
+      --surface-soft: rgba(255, 255, 255, 0.05);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 15% 20%, rgba(230, 184, 76, 0.14) 0%, transparent 40%),
+        linear-gradient(165deg, var(--navy-dark) 0%, var(--navy-mid) 55%, #061024 100%);
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.75;
+      padding-bottom: 56px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 19, 43, 0.88);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .top-bar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--gold-light);
+    }
+
+    .brand-mini-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--royal-blue), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #07132b;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(230, 184, 76, 0.25);
+    }
+
+    .quick-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+
+    .quick-nav a:hover,
+    .quick-nav a.active {
+      color: #07132b;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border-color: var(--gold);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    /* بطاقة الهوية الترحيبية مع لمسة 3D تفاعلية */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(21, 67, 138, 0.42), rgba(10, 23, 52, 0.94));
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 224, 138, 0.25);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -20%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 184, 76, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .logo-3d-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cube-3d {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f295e 55%, #b4821e 135%);
+      border: 1.5px solid var(--gold-light);
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.45),
+        0 0 0 4px rgba(230, 184, 76, 0.12);
+      transform: translateZ(18px);
+    }
+
+    .cube-3d svg {
+      width: 34px;
+      height: 34px;
+      color: var(--gold-light);
+    }
+
+    .hero-titles h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(22px, 4.5vw, 30px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .hero-titles .tagline {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-top: 2px;
+    }
+
+    .pill-tag {
+      background: rgba(230, 184, 76, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* تنويه المندوب الإلزامي */
+    .mandatory-banner {
+      background: linear-gradient(135deg, rgba(230, 184, 76, 0.16), rgba(21, 67, 138, 0.32));
+      border: 1.5px solid var(--gold);
+      border-right-width: 5px;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .mandatory-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mandatory-text {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    /* الأقسام */
+    .section {
+      margin-top: 24px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(230, 184, 76, 0.22);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon-3d {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.35), rgba(13, 34, 76, 0.95));
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    .section-title-wrap h2 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .section-title-wrap p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* شبكة روابط التطبيق والشروحات */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .link-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .link-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      background: rgba(37, 99, 235, 0.18);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .link-tile.featured {
+      background: linear-gradient(135deg, rgba(21, 67, 138, 0.55), rgba(230, 184, 76, 0.16));
+      border-color: var(--gold-border);
+    }
+
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-label {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #ffffff;
+    }
+
+    .link-sub {
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+
+    .link-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(230, 184, 76, 0.15);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* الكراتين والأسعار */
+    .cartons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .carton-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(7, 19, 43, 0.65));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .carton-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .carton-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .box-3d {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #d99b26, #f6d376);
+      color: #07132b;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .carton-name {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 16.5px;
+      color: #ffffff;
+    }
+
+    .carton-dims {
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .price-list {
+      background: rgba(7, 19, 43, 0.6);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+
+    .price-city {
+      color: var(--text-muted);
+    }
+
+    .price-val {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* خطوات التغليف */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-card {
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #07132b;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-card h3 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* التبويبات للممنوعات والقيود */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--royal-blue), var(--royal-bright));
+      color: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 8px 18px rgba(21, 67, 138, 0.45);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .ban-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .ban-item {
+      background: var(--danger-bg);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fee2e2;
+    }
+
+    .ban-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.28);
+      color: #fecaca;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .restricted-box {
+      background: var(--warn-bg);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .restricted-box h3 {
+      font-family: 'Cairo', sans-serif;
+      color: var(--gold-light);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .restricted-box p {
+      color: #fef3c7;
+      font-size: 14px;
+    }
+
+    .legal-box {
+      margin-top: 16px;
+      background: rgba(7, 19, 43, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .legal-box h3 {
+      font-family: 'Cairo', sans-serif;
+      color: var(--gold-light);
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .legal-box ul {
+      padding-right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 13.8px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-note strong {
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 560px) {
+      .hero-card,
+      .section {
+        padding: 20px 15px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-mini">
+        <div class="brand-mini-badge">و</div>
+        <span>الوسيط — دليل التاجر</span>
+      </div>
+      <nav class="quick-nav">
+        <a href="#app-links" class="active">التطبيق والشروحات</a>
+        <a href="#cartons">الكراتين والأسعار</a>
+        <a href="#packaging">التغليف</a>
+        <a href="#prohibited">الممنوعات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" id="tiltCard">
+      <div class="hero-top">
+        <div class="logo-3d-wrap">
+          <div class="cube-3d" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              <path d="M3 7l9 5 9-5"/>
+              <path d="M12 12v10"/>
+            </svg>
+          </div>
+          <div class="hero-titles">
+            <h1>دليل التاجر — شركة الوسيط</h1>
+            <div class="tagline">#الوسيط_يختصر_المسافات</div>
+          </div>
+        </div>
+        <span class="pill-tag">بوابة معلومات التاجر</span>
+      </div>
+
+      <p class="hero-desc">
+        مرحباً بك عزيزي التاجر. تضم هذه الصفحة كل ما تحتاجه بسرعة ووضوح: روابط التطبيق، شروحات العمل الإلكتروني، قياسات الكراتين وأسعارها، معايير التغليف الآمن، وقائمة المواد المحظورة والمقيدة.
+      </p>
+
+      <div class="mandatory-banner">
+        <div class="mandatory-title">
+          <span>⚠️</span>
+          <span>تنويه إلزامي عند تثبيت الطلب</span>
+        </div>
+        <p class="mandatory-text">
+          يُرجى كتابة ملاحظة للمندوب بوضوح داخل التطبيق عند تثبيت الطلب: (الفحص أمام المندوب حصراً . او تصوير الطلب قبل التسليم للزبون و بعد الاستلام من الزبون في حال الزبون رفض الطلب).
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. روابط التطبيق والشروحات -->
+    <section class="section" id="app-links">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div class="section-icon-3d">📱</div>
+          <div>
+            <h2>روابط التطبيق والشروحات المصورة</h2>
+            <p>تحميل تطبيق التاجر ومتابعة العمليات إلكترونياً</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="links-grid">
+        <a class="link-tile featured" href="https://apps.apple.com/app/id1602682005" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">تحميل تطبيق التاجر — iPhone</span>
+            <span class="link-sub">App Store الرسمي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile featured" href="https://play.google.com/store/apps/details?id=com.alwasetmerchant1" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">تحميل تطبيق التاجر — Android</span>
+            <span class="link-sub">Google Play الرسمي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile featured" href="https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">لوحة التاجر والحسابات</span>
+            <span class="link-sub">إدارة ومتابعة الطلبات</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/CvuhlBzKWyK/?igshid=MzRlODBiNWFlZA" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">طريقة إنشاء حساب</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/Cu2lSXRqWM5/?dlrf=MW1oZGQ1amVkcXpxZw==" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">طريقة تسجيل طلب جديد</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/CurmOMvKalK/?rpxt=d21yYzZuNnVudTZn" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">طريقة متابعة الطلبات إلكترونياً</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/CvAFoxVKfQy/?exln=MXNsb3Z4Mm4yNm14ZA==" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">طريقة معالجة الطلبات إلكترونياً</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/CvK5cBCqUSx/?cplk=MW42MmE4NndlbG9tdA==" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">طريقة إعادة إرسال الطلبات الراجعة</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/CvUxwsGqqf8/?dlrf=MTBiaDFyN21leXd6ZQ==" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">طريقة طلب الرواجع إلكترونياً</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+
+        <a class="link-tile" href="https://www.instagram.com/reel/C4LJDRSqEbg/?igsh=MTQzdXFkeXlpZnVmbA" target="_blank" rel="noopener noreferrer">
+          <div class="link-meta">
+            <span class="link-label">خدمة تحليل البيانات وإدارة الزبائن</span>
+            <span class="link-sub">فيديو توضيحي</span>
+          </div>
+          <span class="link-arrow">←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. أحجام الكراتين وأسعارها -->
+    <section class="section" id="cartons">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div class="section-icon-3d">📦</div>
+          <div>
+            <h2>أحجام الكراتين وأسعارها</h2>
+            <p>اختيار الحجم المناسب لشحنتك حسب القياس والوجهة</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartons-grid">
+        <article class="carton-card">
+          <div class="carton-top">
+            <div class="box-3d">1</div>
+            <div>
+              <div class="carton-name">الكرتون الحجم العادي</div>
+              <div class="carton-dims">من 1 سم إلى 30×30 سم مربع</div>
+            </div>
+          </div>
+          <div class="price-list">
+            <div class="price-row">
+              <span class="price-city">الموصل</span>
+              <span class="price-val">3,000 دينار</span>
+            </div>
+            <div class="price-row">
+              <span class="price-city">بغداد / المحافظات</span>
+              <span class="price-val">5,000 دينار</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="carton-card">
+          <div class="carton-top">
+            <div class="box-3d">2</div>
+            <div>
+              <div class="carton-name">الكرتون الحجم المتوسط</div>
+              <div class="carton-dims">أكبر من 30×30 سم إلى 30×33×60</div>
+            </div>
+          </div>
+          <div class="price-list">
+            <div class="price-row">
+              <span class="price-city">الموصل</span>
+              <span class="price-val">4,500 دينار</span>
+            </div>
+            <div class="price-row">
+              <span class="price-city">بغداد / المحافظات</span>
+              <span class="price-val">7,500 دينار</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="carton-card">
+          <div class="carton-top">
+            <div class="box-3d">3</div>
+            <div>
+              <div class="carton-name">الكرتون الحجم الكبير</div>
+              <div class="carton-dims">أكبر من 30×33×60 إلى 40×70</div>
+            </div>
+          </div>
+          <div class="price-list">
+            <div class="price-row">
+              <span class="price-city">الموصل</span>
+              <span class="price-val">6,000 دينار</span>
+            </div>
+            <div class="price-row">
+              <span class="price-city">بغداد / المحافظات</span>
+              <span class="price-val">10,000 دينار</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="carton-card">
+          <div class="carton-top">
+            <div class="box-3d">4</div>
+            <div>
+              <div class="carton-name">الكرتون الكبير جداً</div>
+              <div class="carton-dims">من 40×70 إلى 50×80</div>
+            </div>
+          </div>
+          <div class="price-list">
+            <div class="price-row">
+              <span class="price-city">الموصل</span>
+              <span class="price-val">9,000 دينار</span>
+            </div>
+            <div class="price-row">
+              <span class="price-city">بغداد / المحافظات</span>
+              <span class="price-val">15,000 دينار</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="carton-card">
+          <div class="carton-top">
+            <div class="box-3d">5</div>
+            <div>
+              <div class="carton-name">قياسات أخرى</div>
+              <div class="carton-dims">أكبر من جميع القياسات المذكورة</div>
+            </div>
+          </div>
+          <div class="price-list">
+            <div class="price-row">
+              <span class="price-city">تحديد الحجم والسعر</span>
+              <span class="price-val">يتم تحديده من بغداد</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. معايير التغليف وحماية الكسر -->
+    <section class="section" id="packaging">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div class="section-icon-3d">🛡️</div>
+          <div>
+            <h2>معايير التغليف وحماية الشحنات</h2>
+            <p>خطوات إلزامية لحماية الطلبات القابلة للكسر أثناء النقل</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h3>نايلون الفقاعات (Bubble Wrap)</h3>
+            <p>تغليف كل قطعة بشكل منفرد بأكثر من طبقة من نايلون الفقاعات لحمايتها من الصدمات.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h3>الصناديق والكراتين المتينة</h3>
+            <p>وضع القطع داخل كرتون قوي ومتين يتحمل الضغط أثناء النقل والتحميل مع حشو مناسب يمنع الحركة.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h3>العلامات التحذيرية</h3>
+            <p>لصق علامات واضحة (قابل للكسر / Fragile) على الصناديق التي تحتوي مواد حساسة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-box">
+        <h3>⚠️ إخلاء مسؤولية التغليف</h3>
+        <ul>
+          <li>تُخلي شركة الوسيط مسؤوليتها التامة عن أي ضرر، تلف، أو كسر يلحق بالطلبات التي لا تلتزم بمعايير التغليف الآمن.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. قائمة الممنوعات والقيود -->
+    <section class="section" id="prohibited">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <div class="section-icon-3d">🚫</div>
+          <div>
+            <h2>المواد المحظورة والمقيدة</h2>
+            <p>الالتزام بضوابط النقل يحمي شحنتك ويحافظ على سلامة الجميع</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="tab-all">القائمة الكاملة (10)</button>
+        <button class="tab-btn" type="button" data-tab="tab-banned">محظورة قطعاً (1–7)</button>
+        <button class="tab-btn" type="button" data-tab="tab-restricted">قيود الأجهزة التجارية (8–10)</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-all">
+        <div class="restricted-box">
+          <h3>🚫 تنبيه هام بخصوص الأجهزة الإلكترونية (8–10)</h3>
+          <p>
+            يُمنع منعاً باتاً شحن الهواتف الذكية (الموبايلات)، اللابتوبات، والآيبادات كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية، وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً.
+          </p>
+        </div>
+
+        <div class="ban-grid">
+          <div class="ban-item"><span class="ban-badge">1</span><span>الدرون (الطائرات المسيرة)</span></div>
+          <div class="ban-item"><span class="ban-badge">2</span><span>الأجهزة الطبية بأنواعها</span></div>
+          <div class="ban-item"><span class="ban-badge">3</span><span>الكاميرات السرية</span></div>
+          <div class="ban-item"><span class="ban-badge">4</span><span>سماعات الغش الإلكترونية</span></div>
+          <div class="ban-item"><span class="ban-badge">5</span><span>الشغلات (+18) والمواد المخالفة للآداب</span></div>
+          <div class="ban-item"><span class="ban-badge">6</span><span>أجهزة على شكل أسلحة</span></div>
+          <div class="ban-item"><span class="ban-badge">7</span><span>سكاكين وأشياء حادة</span></div>
+          <div class="ban-item"><span class="ban-badge">8</span><span>موبايلات (للشحن التجاري ممنوع)</span></div>
+          <div class="ban-item"><span class="ban-badge">9</span><span>لابتوبات (للشحن التجاري ممنوع)</span></div>
+          <div class="ban-item"><span class="ban-badge">10</span><span>آيبادات (للشحن التجاري ممنوع)</span></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-banned">
+        <div class="ban-grid">
+          <div class="ban-item"><span class="ban-badge">1</span><span>الدرون (الطائرات المسيرة)</span></div>
+          <div class="ban-item"><span class="ban-badge">2</span><span>الأجهزة الطبية بأنواعها (ولعدم توفر بيئة خزن طبية أو تراخيص خاصة)</span></div>
+          <div class="ban-item"><span class="ban-badge">3</span><span>الكاميرات السرية</span></div>
+          <div class="ban-item"><span class="ban-badge">4</span><span>سماعات الغش الإلكترونية</span></div>
+          <div class="ban-item"><span class="ban-badge">5</span><span>الشغلات (+18) والمواد المخالفة للآداب العامة</span></div>
+          <div class="ban-item"><span class="ban-badge">6</span><span>أجهزة على شكل أسلحة</span></div>
+          <div class="ban-item"><span class="ban-badge">7</span><span>سكاكين وأشياء حادة</span></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-restricted">
+        <div class="restricted-box">
+          <h3>ضوابط شحن الهواتف واللابتوبات والآيبادات</h3>
+          <p>
+            يُمنع شحن الموبايلات، اللابتوبات، والآيبادات كطلبات تجارية (بيع وشراء). تُشحن فقط عن طريق الطلبات الشخصية، وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة، مع ضرورة إبلاغ الإدارة مسبقاً.
+          </p>
+        </div>
+        <div class="ban-grid">
+          <div class="ban-item"><span class="ban-badge">8</span><span>موبايلات</span></div>
+          <div class="ban-item"><span class="ban-badge">9</span><span>لابتوبات</span></div>
+          <div class="ban-item"><span class="ban-badge">10</span><span>آيبادات</span></div>
+        </div>
+      </div>
+
+      <div class="legal-box">
+        <h3>⚠️ إجراءات الشركة تجاه المخالفين</h3>
+        <ul>
+          <li><strong>التفتيش:</strong> يحق للشركة التأكد من محتوى الطرود في حال الشك بوجود مواد ممنوعة.</li>
+          <li><strong>المصادرة والتبليغ:</strong> في حال ضبط أي من الممنوعات، يتم مصادرة الطرد فوراً وتسليمه للجهات الأمنية المختصة مع تزويدهم بكافة بيانات المرسل والمستلم.</li>
+          <li><strong>إخلاء المسؤولية:</strong> لا تتحمل الشركة أي تبعات قانونية تنتج عن محاولة إخفاء مواد ممنوعة داخل طرود عادية، ولا نقبل أن نكون طرفاً في أي نشاط مخالف للقانون.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <strong>شركة الوسيط للنقل العام</strong> — دليل التاجر الرقمي
+    </div>
+  </main>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(s => obs.observe(s));
+    } else {
+      sections.forEach(s => s.classList.add('visible'));
+    }
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const tiltCard = document.getElementById('tiltCard');
+    if (tiltCard && window.matchMedia('(pointer: fine)').matches) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+  </script>
+</body>
+</html>
